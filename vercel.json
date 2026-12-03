@@ -1,0 +1,6 @@
+{
+  "buildCommand": "python manage.py collectstatic --noinput && rm -rf public/media && cp -r media public/media",
+  "functions": {
+    "config/wsgi.py": { "excludeFiles": "{media/**,public/**,static/img/**}" }
+  }
+}

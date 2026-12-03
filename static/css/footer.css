@@ -1,0 +1,54 @@
+/* Site footer: five equal columns on one 8px-based grid.
+   Type scale: headings 15px / 700, body 13px / 24px line height. Every column starts at the same baseline,
+   uses the same heading height and the same row height, so all columns line up exactly. */
+.site-footer { --ft-gap: 40px; --ft-row: 26px; --ft-head: 38px;
+  position: relative; background: linear-gradient(90deg, #0a2a4a 0%, #0c3358 55%, #0e3d68 100%); color: #fff; margin-top: 72px; padding: 30px var(--pad) 18px; font-size: 14px; line-height: var(--ft-row); letter-spacing: .01em; }
+.site-footer, .site-footer * { font-family: "Montserrat", "Segoe UI", Arial, sans-serif; box-sizing: border-box; }
+.ft-top { position: relative; }
+.site-footer::before { content: ""; position: absolute; right: 0; bottom: 76px; width: min(46%, 640px); height: 150px; background: url("../img/footer-skyline.svg") right bottom / contain no-repeat; opacity: .09; pointer-events: none; }
+.ft-main { position: relative; z-index: 1; }
+.ft-wrap { position: relative; max-width: 1240px; margin: 0 auto; }
+.ft-main { display: grid; grid-template-columns: 1.3fr .8fr 1.05fr 1.7fr 1fr; column-gap: var(--ft-gap); row-gap: 24px; align-items: stretch; }
+.ft-brand, .ft-col { min-width: 0; }
+
+/* headings: identical box in every column (the brand logo uses the same box) */
+.site-footer h4, .ft-logo-box { height: var(--ft-head); margin: 0; display: flex; align-items: center; font-size: 16px; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #fff; }
+.ft-logo-box { align-items: flex-start; }
+a.ft-logo-box:hover { opacity: .85; }
+.ft-logo { height: 26px; width: auto; display: block; }
+
+.site-footer p { margin: 0; color: #cfe0f1; line-height: 1.7; max-width: 260px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { min-height: var(--ft-row); margin: 0 0 4px; }
+.site-footer a { color: #dbe8f5; text-decoration: none; transition: color .2s, opacity .2s; }
+.site-footer a:hover { color: #fff; }
+
+/* arrow lists */
+.ft-arrow a { position: relative; display: inline-block; padding-left: 24px; white-space: nowrap; }
+.ft-arrow a:hover { color: #fff; }
+.ft-arrow a:hover::before { color: #4cc26b; }
+.ft-arrow a::before { content: "\2192"; position: absolute; left: 0; top: 0; color: #fff; font-size: 14px; }
+
+/* contact rows */
+.ft-contact li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; color: #dbe8f5; }
+.ft-contact svg { flex: none; width: 17px; height: 17px; margin-top: 5px; color: #fff; }
+
+/* social: same 32px tiles, same gap, same row height as the other columns */
+.social { display: flex; flex-wrap: nowrap; gap: 10px; }
+.social a { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #fff; transition: background .2s, color .2s, transform .2s, border-color .2s; }
+.social a svg { width: 17px; height: 17px; }
+.social a:hover, .social a:focus-visible, .social a:active, .social a:focus { background: #d4f5df; color: #0e4778; border-color: #d4f5df; transform: translateY(-2px); outline: none; }
+
+/* bottom bar (below the divider): copyright + credit on the left, legal links in the centre, right side kept clear for the chat button */
+.ft-bottom { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); font-size: 13px; }
+.ft-bottom p { margin: 0; max-width: none; line-height: 1.6; color: #cfe0f1; }
+.ft-left { justify-self: start; }
+.ft-legal { display: flex; gap: 24px; }
+.ft-legal li { margin: 0; min-height: 0; }
+.ft-legal a { color: #fff; font-weight: 600; }
+.ft-legal a:hover { text-decoration: underline; }
+
+@media (max-width: 1100px) { .site-footer { --ft-gap: 32px; } .ft-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .social { flex-wrap: wrap; } .ft-brand { grid-column: 1 / -1; min-height: 0; } }
+@media (max-width: 860px) { .ft-bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 8px; } .ft-left { justify-self: center; } }
+@media (max-width: 640px) { .site-footer { margin-top: 48px; padding: 32px var(--pad); } .ft-main { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ft-brand, .ft-col { min-height: 0; } .site-footer p { max-width: none; } }
+@media (max-width: 420px) { .ft-main { grid-template-columns: 1fr; } }

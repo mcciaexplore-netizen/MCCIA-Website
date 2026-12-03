@@ -155,6 +155,16 @@ GOOGLE_MAPS_API_KEY = ''
 # Django's default 'same-origin' sends no Referer to other sites, and OpenStreetMap's tile servers block requests without one.
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 
+# Vercel without DATABASE_URL: serve a read-only copy of the content database (deploy/seed.sqlite3, with all
+# personal submissions removed) from /tmp, which is the only writable place. Writes there (e.g. form submissions)
+# are temporary and lost on restart, so set DATABASE_URL for real use.
+if ON_VERCEL and not os.environ.get('DATABASE_URL'):
+    import shutil
+    _tmp = Path('/tmp/mccia.sqlite3')
+    if not _tmp.exists():
+        shutil.copyfile(BASE_DIR / 'deploy' / 'seed.sqlite3', _tmp)
+    DATABASES['default']['NAME'] = _tmp
+
 # Hosted database: set DATABASE_URL (e.g. a Postgres URL from Neon/Supabase/Vercel Postgres). Vercel's filesystem is read-only, so SQLite only works locally.
 if os.environ.get('DATABASE_URL'):
     import dj_database_url

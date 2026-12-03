@@ -80,11 +80,14 @@ document.querySelectorAll('.carousel').forEach((c) => {
 
   // --- arrow: scroll the row forward (to the right); hidden once the last story is in view ---
   const next = track.parentElement.querySelector('[data-next]');
+  const prev = track.parentElement.querySelector('[data-prev]');
   function updateArrow() {
-    if (!next) return;
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    next.hidden = atEnd;
+    if (next) next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    if (prev) prev.hidden = track.scrollLeft <= 4;   // back arrow appears once the row has been scrolled
   }
+  if (prev) prev.addEventListener('click', () => {
+    track.scrollBy({ left: -track.clientWidth * 0.6, behavior: 'smooth' });
+  });
   if (next) next.addEventListener('click', () => {
     track.scrollBy({ left: track.clientWidth * 0.6, behavior: 'smooth' });
   });

@@ -79,3 +79,11 @@
 .dd-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: #e6edf2; }
 .dd-img img { width: 100%; height: 100%; object-fit: cover; }
 .pub-grid h3 { margin: 0; font-size: 17px; line-height: 27px; font-weight: 600; color: var(--pn); }
+
+/* Publications page only (Sampada and Annual Report keep their own layout): every card in a row is as tall as the tallest,
+   titles take the spare space, so all "Open PDF" buttons sit on the same line. */
+.pub-pubs { align-items: stretch; }
+.pub-pubs li { display: flex; }
+.pub-pubs li > a { width: 100%; }
+.pub-pubs .pub-issue { flex: 1 1 auto; display: flex; align-items: flex-start; justify-content: center; line-height: 1.35; min-height: 4.05em; }
+.pub-pubs .pub-open { flex: none; margin-top: auto; }

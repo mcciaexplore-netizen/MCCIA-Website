@@ -243,3 +243,5 @@
 @media (hover: none) { .hl-card:hover, .hl-book:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hl-card, .hl-book, .hp-fac li, .hp-continue, .hp-add { transition: none !important; } .hl-card:hover { transform: none; } }
 @media (min-width: 961px) { .hl-grp ul { display: block; } .hl-grp li { display: block; width: 100%; } }
+@media (max-width: 960px) { .hl-grid { grid-template-columns: minmax(0, 1fr); } }   /* tablets: one card per row so cards never run off-screen */
+@media (max-width: 768px) { .hl-card { flex-direction: column; } .hl-photo { flex: none; width: 100%; } }   /* photo goes full width at 768, so the card must stack too */

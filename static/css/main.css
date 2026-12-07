@@ -495,3 +495,9 @@ body.nav-locked { overflow: hidden; }
 /* Services menu: fluid on small screens */
 @media (max-width: 1360px) and (min-width: 1101px) { .svc-menu { padding-left: 48px; } .services h2 { padding-left: 48px; } .svc-menu a { font-size: 14px; } }
 @media (max-width: 520px) { .svc-menu { columns: 1; } .svc-menu a { padding: 9px 0; font-size: 14px; } }
+
+/* Office map pins: lock the badge and its photo to a fixed size at every viewport/zoom (images must never scale with the map) */
+.om-pin { width: 46px !important; height: 56px !important; overflow: visible; }
+.om-pin .om-badge { width: 46px !important; height: 46px !important; max-width: 46px; max-height: 46px; box-sizing: border-box; }
+.om-pin .om-badge img { width: 40px !important; height: 40px !important; max-width: 40px !important; max-height: 40px !important; min-width: 0; border-radius: 50%; object-fit: cover; display: block; }
+.om-pin .om-badge b { width: 40px; height: 40px; }

@@ -5,7 +5,8 @@
   position: relative; background: linear-gradient(90deg, #0a2a4a 0%, #0c3358 55%, #0e3d68 100%); color: #fff; margin-top: 72px; padding: 30px var(--pad) 18px; font-size: 14px; line-height: var(--ft-row); letter-spacing: .01em; }
 .site-footer, .site-footer * { font-family: "Montserrat", "Segoe UI", Arial, sans-serif; box-sizing: border-box; }
 .ft-top { position: relative; }
-.site-footer::before { content: ""; position: absolute; right: 0; bottom: 76px; width: min(46%, 640px); height: 150px; background: url("../img/footer-skyline.svg") right bottom / contain no-repeat; opacity: .09; pointer-events: none; }
+@media (max-width:1024px){.ft-bottom::before{right:calc(50% - 50vw)!important}}
+.ft-bottom::before { content: ""; position: absolute; right: calc(50% - 55.6vw); bottom: calc(100% + 1px); width: min(46vw, 640px); height: 150px; background: url("../img/footer-skyline.svg") right bottom / contain no-repeat; opacity: .09; pointer-events: none; z-index: -1; }
 .ft-main { position: relative; z-index: 1; }
 .ft-wrap { position: relative; max-width: 1240px; margin: 0 auto; }
 .ft-main { display: grid; grid-template-columns: 1.3fr .8fr 1.05fr 1.7fr 1fr; column-gap: var(--ft-gap); row-gap: 24px; align-items: stretch; }

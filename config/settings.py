@@ -52,6 +52,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'website.middleware.PublicCacheMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -169,3 +170,18 @@ if ON_VERCEL and not os.environ.get('DATABASE_URL'):
 if os.environ.get('DATABASE_URL'):
     import dj_database_url
     DATABASES['default'] = dj_database_url.parse(os.environ['DATABASE_URL'], conn_max_age=60, ssl_require=True)
+
+
+# --- Scalability / speed -------------------------------------------------------------------------
+# Shared cache: set REDIS_URL so every server instance shares one cache (load distribution);
+# otherwise a per-process in-memory cache is used.
+if os.environ.get('REDIS_URL'):
+    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.redis.RedisCache', 'LOCATION': os.environ['REDIS_URL']}}
+else:
+    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'mccia', 'TIMEOUT': 300}}
+
+# Seconds a CDN/load balancer may serve a public page without hitting Django (0 disables).
+PUBLIC_CACHE_SECONDS = int(os.environ.get('PUBLIC_CACHE_SECONDS', '120'))
+
+# Reuse DB connections instead of reconnecting on every request.
+DATABASES['default']['CONN_MAX_AGE'] = 60

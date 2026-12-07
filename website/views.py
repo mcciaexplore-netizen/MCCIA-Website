@@ -14,6 +14,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from .permissions import permission_required
 from .models import (AwardNomination, Committee, Event, Milestone, VisionMission, FlagshipEvent, Initiative, Interest, NewsletterSubscriber,
                      Office, Panorama, Story,
                      StoryGroup, Testimonial, VisaContact, PastEventReport, Blog, AdvisoryContact, PastPresident, LibraryStat, LibraryCategory, CommitteeMember, Lounge, LoungeNotice, PastEventCategory, Studio)
@@ -33,14 +34,7 @@ HOME_UPDATES = [
 ]
 
 
-def home(request):
-    """GET /  - Homepage.
-
-    Context:
-      story_groups: list of dicts for the stories row, in admin order.
-        {id, title, cover, has_stories,
-         stories: [{id, image, caption, link, created}]}   (active stories only)
-    """
+def _home_data():
     active = Prefetch('stories', queryset=Story.objects.filter(is_active=True), to_attr='active_stories')
     groups = []
     for g in StoryGroup.objects.prefetch_related(active):
@@ -59,11 +53,29 @@ def home(request):
     offices = [{'name': o.name.rstrip('. '), 'slug': o.slug, 'address': o.address, 'lat': o.latitude, 'lng': o.longitude, 'tour': o.has_tour,
                 'img': o.card_image.url if o.card_image else ''}
                for o in Office.objects.exclude(latitude=None).exclude(longitude=None)]
+    return groups, offices
+
+
+def home(request):
+    """GET /  - Homepage.
+
+    Context:
+      story_groups: list of dicts for the stories row, in admin order.
+        {id, title, cover, has_stories,
+         stories: [{id, image, caption, link, created}]}   (active stories only)
+    """
+    from django.core.cache import cache
+    data = cache.get('home_data')
+    if data is None:
+        data = _home_data()
+        cache.set('home_data', data, 120)
+    groups, offices = data
     return render(request, 'website/home.html', {'story_groups': groups, 'updates': HOME_UPDATES, 'offices': offices,
                                                  'gmaps_key': getattr(__import__('django.conf', fromlist=['settings']).settings, 'GOOGLE_MAPS_API_KEY', '')})
 
 
 @require_POST
+@permission_required()
 def newsletter_subscribe(request):
     """POST /newsletter/subscribe/  - Footer newsletter form.
 
@@ -321,6 +333,7 @@ def career(request):
 
 
 @require_POST
+@permission_required()
 def career_apply(request):
     """POST /about-us/career/apply/  - job application (multipart).
 
@@ -750,6 +763,7 @@ def is_bookable_date(d):
 
 
 @require_POST
+@permission_required()
 def msme_connect(request):
     """POST /initiatives/msme-helpline/connect/  - "Connect with Us" consultation request.
 
@@ -1533,6 +1547,7 @@ def _rate_limited(request):
 
 
 @require_POST
+@permission_required()
 def membership_apply_submit(request):
     """POST /memberships/membership-basic-form/submit/  - saves a MembershipApplication.
 
@@ -1592,6 +1607,7 @@ def membership_apply_submit(request):
 
 
 @require_POST
+@permission_required()
 def member_signin(request):
     """POST /memberships/signin/  - Sign in modal (Login button / Renew Old Membership).
 
@@ -1624,6 +1640,7 @@ def member_signin(request):
 
 
 @require_POST
+@permission_required()
 def member_forgot(request):
     """POST /memberships/forgot/  - "Send Reset Link". Always answers the same message (no account probing).
 
